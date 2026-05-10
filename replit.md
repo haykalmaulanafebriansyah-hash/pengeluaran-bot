@@ -1,6 +1,6 @@
-# [Project name]
+# Node.js Boilerplate
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A production-ready Node.js/Express 5 API server boilerplate with TypeScript, PostgreSQL, and OpenAPI-first code generation.
 
 ## Run & Operate
 
@@ -22,15 +22,24 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/api-server/src/app.ts` — Express app setup (middleware, CORS, routing)
+- `artifacts/api-server/src/routes/` — Route handlers (add new routers here)
+- `artifacts/api-server/src/routes/index.ts` — Root router (mount sub-routers here)
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (source of truth for all API contracts)
+- `lib/db/src/schema/` — Drizzle ORM schema definitions
+- `lib/api-zod/src/generated/` — Generated Zod schemas (from codegen)
+- `lib/api-client-react/src/generated/` — Generated React Query hooks (from codegen)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- OpenAPI-first: define endpoints in `openapi.yaml`, run codegen to get type-safe Zod validators (server) and React Query hooks (client)
+- Pino for structured JSON logging — use `req.log` in route handlers, `logger` singleton elsewhere; never `console.log`
+- All routes mounted under `/api` prefix (proxied by shared reverse proxy)
+- Zod used for all request/response validation using generated schemas from OpenAPI spec
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A boilerplate Node.js API server ready to extend with new routes, database schemas, and OpenAPI endpoints.
 
 ## User preferences
 
@@ -38,7 +47,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Always run `pnpm --filter @workspace/api-spec run codegen` after editing `openapi.yaml`
+- Never call `console.log` in server code — use `req.log` or the `logger` singleton
+- Do not run `pnpm dev` at workspace root; start services via workflows
 
 ## Pointers
 
